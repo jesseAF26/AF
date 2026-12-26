@@ -1,0 +1,49 @@
+name: Metro Indexes daily update
+
+# Recomputes all 10 Metro Indexes after each US market close and commits the new
+# numbers in metro.html straight to main; Vercel then republishes the site.
+on:
+  schedule:
+    - cron: "30 22 * * 1-5"   # 5:30 pm EST / 6:30 pm EDT, Mon-Fri
+    - cron: "30 1 * * 2-6"    # retry 3 hours later in case the first run failed or was skipped
+  workflow_dispatch: {}        # "Run workflow" button in the Actions tab
+  pull_request:                # dry run on changes to the updater (never commits)
+    paths:
+      - "metro-indexes/**"
+      - ".github/workflows/metro-daily.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: metro-daily
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute index levels
+        run: python metro-indexes/update.py metro.html
+      - name: Commit to main
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          if git diff --quiet -- metro.html; then
+            echo "No new closes; nothing to commit."
+            exit 0
+          fi
+          asof=$(python -c "import re,json;d=json.loads(re.search(r'MI_DATA=(.*?);</script>',open('metro.html').read(),re.S).group(1));print(d['data/bench.json'][-1][0])")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metro.html
+          git commit -m "Metro Indexes: closes for ${asof}"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
