@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Advanced Fundamentals | Institutional-Grade Financial Indexes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -22,7 +23,7 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            font-family: Figtree, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
             line-height: 1.6;
             color: var(--primary-charcoal);
             background: var(--white);
@@ -58,9 +59,9 @@
 
         .logo-text {
             font-size: 20px;
-            font-weight: 700;
+            font-weight: 800;
             color: var(--primary-charcoal);
-            letter-spacing: 1px;
+            letter-spacing: .08em;
         }
 
         .nav-links {
@@ -88,59 +89,69 @@
             margin-top: 70px;
             background: linear-gradient(135deg, var(--dark-charcoal) 0%, var(--primary-charcoal) 100%);
             color: var(--white);
-            padding: 6rem 2rem;
-            text-align: center;
+            padding: 5rem 2rem 5.5rem;
+            text-align: left;
         }
 
         .hero-content {
-            max-width: 900px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
         .hero h1 {
-            font-size: 48px;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            line-height: 1.2;
+            font-size: clamp(38px, 6vw, 64px);
+            font-weight: 800;
+            letter-spacing: -.02em;
+            margin-bottom: 1rem;
+            line-height: 1.04;
+            max-width: 14ch;
         }
 
         .hero-subtitle {
-            font-size: 24px;
-            font-weight: 300;
+            font-size: 22px;
+            font-weight: 600;
             margin-bottom: 2rem;
             opacity: 0.95;
         }
 
         .hero-description {
             font-size: 18px;
-            line-height: 1.8;
-            margin-bottom: 3rem;
-            opacity: 0.9;
+            line-height: 1.7;
+            margin-bottom: 0;
+            opacity: 0.85;
+            max-width: 680px;
         }
 
         .hero-stats {
             display: flex;
-            justify-content: center;
-            gap: 4rem;
-            margin-top: 3rem;
+            flex-wrap: wrap;
+            gap: 1px;
+            margin-top: 2.5rem;
+            max-width: 960px;
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 10px;
+            overflow: hidden;
         }
 
-        .stat {
-            text-align: center;
+        .hero-stats .stat {
+            flex: 1 1 180px;
+            background: var(--dark-charcoal);
+            padding: 14px 18px;
+            text-align: left;
         }
 
-        .stat-number {
-            font-size: 36px;
-            font-weight: 700;
+        .hero-stats .stat-number {
+            font-size: 34px;
+            font-weight: 800;
+            line-height: 1.1;
             display: block;
-            margin-bottom: 0.5rem;
+            margin-bottom: 2px;
         }
 
-        .stat-label {
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            opacity: 0.8;
+        .hero-stats .stat-label {
+            font-size: 13px;
+            opacity: 0.75;
         }
 
         /* Products Section */
@@ -412,9 +423,26 @@
                 font-size: 20px;
             }
 
-            .hero-stats {
-                flex-direction: column;
-                gap: 2rem;
+            .hero-stats .stat {
+                flex-basis: 40%;
+            }
+
+            .hero-stats .stat-number {
+                font-size: 26px;
+                white-space: nowrap;
+            }
+
+            .hero {
+                margin-top: 78px;
+                padding: 3.5rem 1.25rem 4rem;
+            }
+
+            .nav-container {
+                height: auto;
+                min-height: 70px;
+                flex-wrap: wrap;
+                padding: 10px 1.25rem;
+                gap: 4px 16px;
             }
 
             .product-grid {
@@ -430,7 +458,12 @@
             }
 
             .nav-links {
-                gap: 1.5rem;
+                gap: 1.1rem;
+                flex-wrap: wrap;
+            }
+
+            .logo-text {
+                font-size: 17px;
             }
 
             .nav-links a {
@@ -450,7 +483,7 @@
                 <li><a href="brixx.html">BRIXX</a></li>
                 <li><a href="metro.html">Metro</a></li>
                 <li><a href="housing.html">Housing</a></li>
-                <li><a href="mailto:info@advancedfundamentals.com">Contact</a></li>
+                <li><a href="mailto:jesse@advancedfundamentals.com">Contact</a></li>
             </ul>
         </div>
     </nav>
@@ -467,7 +500,7 @@
             </p>
             <div class="hero-stats">
                 <div class="stat">
-                    <span class="stat-number">$1 Trillion+</span>
+                    <span class="stat-number">$800B+</span>
                     <span class="stat-label">Property Values Tracked</span>
                 </div>
                 <div class="stat">
@@ -503,7 +536,7 @@
                     </div>
                     <div class="product-description">
                         Real-time commercial real estate indexes providing unlevered returns across Residential, 
-                        Retail, Office, and Hospitality sectors. Aggregates $1 Trillion+ in property values with 
+                        Retail, Office, and Hospitality sectors. Aggregates $800 billion+ in property values with 
                         commodity pricing and leading correlation to private markets.
                     </div>
                     <a href="brixx.html" class="product-link">Explore BRIXX</a>
@@ -517,7 +550,7 @@
                     </div>
                     <div class="product-description">
                         Metropolitan area indexes measuring economic performance across 10 major U.S. cities. 
-                        Each index tracks 25 publicly traded companies headquartered in the region, providing 
+                        Each index tracks 20 publicly traded companies headquartered in the region, providing 
                         precise exposure to local economic dynamics.
                     </div>
                     <a href="metro.html" class="product-link">Explore Metro</a>
@@ -570,7 +603,7 @@
                 Our indexes are available to qualified institutional clients. Contact us to learn more 
                 about licensing, methodology, and custom index solutions tailored to your investment strategy.
             </p>
-            <a href="mailto:info@advancedfundamentals.com" class="cta-button">Get In Touch</a>
+            <a href="mailto:jesse@advancedfundamentals.com" class="cta-button">Get In Touch</a>
         </div>
     </section>
 
@@ -595,12 +628,12 @@
             <div class="footer-section">
                 <h3>Contact</h3>
                 <ul>
-                    <li><a href="mailto:info@advancedfundamentals.com">info@advancedfundamentals.com</a></li>
+                    <li><a href="mailto:jesse@advancedfundamentals.com">jesse@advancedfundamentals.com</a></li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>© 2026 Advanced Fundamentals LLC. All rights reserved.</p>
+            <p>© 2027 Advanced Fundamentals LLC. All rights reserved.</p>
         </div>
     </footer>
 </body>
