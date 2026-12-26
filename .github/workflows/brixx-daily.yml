@@ -1,0 +1,50 @@
+name: BRIXX indexes daily update
+
+# Carries the five BRIXX indexes forward after each US market close (including the monthly
+# reweights and quarterly reconstitutions) and commits brixx.html + brixx/state.json straight to
+# main; Vercel then republishes the site.
+on:
+  schedule:
+    - cron: "45 22 * * 1-5"   # 5:45 pm EST / 6:45 pm EDT, Mon-Fri
+    - cron: "45 1 * * 2-6"    # retry 3 hours later in case the first run failed or was skipped
+  workflow_dispatch: {}        # "Run workflow" button in the Actions tab
+  pull_request:                # dry run on changes to the updater (never commits)
+    paths:
+      - "brixx/**"
+      - ".github/workflows/brixx-daily.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data-commits     # never races another data commit to main
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute index levels
+        run: python brixx/update.py brixx.html
+      - name: Commit to main
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          if git diff --quiet -- brixx.html brixx/state.json; then
+            echo "No new closes; nothing to commit."
+            exit 0
+          fi
+          asof=$(python -c "import json;print(json.load(open('brixx/state.json'))['asof'])")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add brixx.html brixx/state.json
+          git commit -m "BRIXX indexes: closes for ${asof}"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
